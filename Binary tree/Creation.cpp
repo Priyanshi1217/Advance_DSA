@@ -7,6 +7,30 @@ struct Node {
     Node* right;
 };
 
+// Create Binary Tree
+Node* create() {
+    int x;
+
+    cout << "Enter data (-1 for No Data): ";
+    cin >> x;
+
+    if (x == -1) {
+        return NULL;
+    }
+
+    Node* newNode = new Node();
+
+    newNode->info = x;
+
+    cout << "Enter left child of " << x << endl;
+    newNode->left = create();
+
+    cout << "Enter right child of " << x << endl;
+    newNode->right = create();
+
+    return newNode;
+}
+
 // Count Leaf Nodes (0 children)
 int leafnode_count(Node* p) {
     if (p == NULL) {
@@ -31,29 +55,6 @@ int internalnode_count(Node* p) {
                internalnode_count(p->right);
 }
 
-// Create Binary Tree
-Node* create() {
-    int x;
-
-    cout << "Enter data (-1 for No Data): ";
-    cin >> x;
-
-    if (x == -1) {
-        return NULL;
-    }
-
-    Node* newNode = new Node();
-
-    newNode->info = x;
-
-    cout << "Enter left child of " << x << endl;
-    newNode->left = create();
-
-    cout << "Enter right child of " << x << endl;
-    newNode->right = create();
-
-    return newNode;
-}
 
 // Count Total Nodes
 int totalcount(Node* p) {
